@@ -29,14 +29,24 @@ const BOT = {
     artist: "The Handsome Family",
     src: "song.mp3",
     cover: "",
-    lyrics: []
+    lyrics: [
+      {line: "From the dusty mesa", time: 0},
+      {line: "Her looming shadow grows", time: 3.5},
+      {line: "Hidden in the branches", time: 7},
+      {line: "Of the poison creosote", time: 10.5},
+      {},
+      {line: "She twines her spines up slowly", time: 15},
+      {line: "Towards the boiling sun", time: 19},
+      {line: "And when I touched her skin", time: 22.5},
+      {line: "My fingers ran with blood", time: 26}
+    ]
   }]
 };
 
 const ADVIENTO = {
   masculinos: ["Alejandro", "Altherian", "Bowser", "Brahms", "Drexler", "Elisha", "Evress", "Freterhard", "Haru",
                "Ichirou", "Ismen", "Ivaren", "Jack Heart", "Jaufré", "Jessamy", "Juan", "Kardi", "Lenny"],
-  femeninos: ["Altheris", "Ismene", "Jessamell", "Oka", "Valentina", ""]
+  femeninos: ["Altheris", "Ismene", "Jessamell", "Oka", "Valentina"]
 };
 
 const BIENVENIDA = {
@@ -144,6 +154,7 @@ strip.onclick = e => {
 };
 
 let dia = 0;
+const allBots = [...ADVIENTO.masculinos, ...ADVIENTO.femeninos];
 strip.innerHTML = [['Masculinos', ADVIENTO.masculinos], ['Femeninos', ADVIENTO.femeninos]].map(([t, l]) =>
   `<h2 class="sec"><span>${t}</span></h2>` + (l || []).map(n => {
     const d = ++dia, b = BL.find(x => norm(x.nombre) === norm(n));
@@ -152,8 +163,8 @@ strip.innerHTML = [['Masculinos', ADVIENTO.masculinos], ['Femeninos', ADVIENTO.f
       : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" loading="lazy"><b>${d}</b><span>${esc(b.nombre)}</span></a>`;
   }).join('')).join('');
 
-$('#sky').innerHTML = Array.from({ length: 18 }, () =>
-  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
+$('#sky').innerHTML = Array.from({ length: 16 }, () =>
+  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
 
 const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
 let si = 0, li = -1;
@@ -188,6 +199,11 @@ if (S.length) {
   $('#pp').onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
   $('#prev').onclick = () => go(-1);
   $('#next').onclick = () => go(1);
+  
+  // BOTÓN FAVORITO CON ESTADO
+  const favBtn = $('#favBtn');
+  favBtn.onclick = () => favBtn.classList.toggle('active');
+  
   au.onplay = au.onpause = () => {
     const p = !au.paused;
     document.querySelector('.player-card').classList.toggle('playing', p);
