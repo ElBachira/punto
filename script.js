@@ -1,4 +1,4 @@
-/* EDITA SOLO ESTA PARTE */
+/* ============ EDITA SOLO ESTA PARTE ============ */
 const BOT = {
   name: "Felipe Moreno Gonzaga",
   url: "Calendario de Adviento I",
@@ -12,18 +12,30 @@ const BOT = {
   ],
   note: "Calendario de Adviento",
   quote: "¿Cómo puede el corazón albergar un sentimiento *tan profundo* y, al mismo tiempo, *tan prohibido*?",
+
   desc: [],
   role: "",
   side: [],
   inspired: "",
-  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 4], ["🚩", "Red Flags", 0], ["🌶️", "Spicy", 2], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
+
+  rating: [
+    ["🎭", "Drama", 5],
+    ["🥀", "Angst", 4],
+    ["🚩", "Red Flags", 0],
+    ["🌶️", "Spicy", 2],
+    ["✨", "Fantasía", 0],
+    ["💌", "Amor", 5]
+  ],
+
   plats: [
     ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1jG1AeGkG21d85K3GVyW4mvuj0R_URvVW/view?usp=drivesdk"],
     ["Janitor", "fa-robot", "https://janitorai.com/characters/e3ece49e-056a-4b69-ab26-966043738ba1_character-felipe"],
     ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/ec8ec5ec-d03b-4fb3-9eb4-06ca9c1fc50b?_share_hash="],
     ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a18efc-d70b-710e-bd9c-fe20d5a28dd9"]
   ],
+
   tags: ["América del siglo XIX", "Hacendado", "Amor Prohibido"],
+
   songs: [{
     title: "Far From Any Road",
     artist: "The Handsome Family",
@@ -58,14 +70,13 @@ const AMIGOS = {
   texto: "Gente talentosa que admiro. ¡Pasa a ver sus bots!",
   lista: [
     ["Dorethey", "Creadora de bots", "", ""],
-    ["Annetts",  "Creadora de bots", "", ""],
-    ["Isa",      "Creadora de bots", "", ""],
-    ["Nero",     "Creador de bots",  "", ""]
+    ["Annetts", "Creadora de bots", "", ""],
+    ["Isa", "Creadora de bots", "", ""],
+    ["Nero", "Creador de bots", "", ""]
   ],
   gracias: "Los quiero mucho ♡",
   mensaje: "Admiro su talento y el cariño que le ponen a cada personaje. Gracias por ser mis amigos, ¡son lo mejor!"
 };
-
 /* ============================================= */
 
 const $ = s => document.querySelector(s);
@@ -86,14 +97,25 @@ const up = '<i class="fas fa-angles-down" aria-hidden="true"></i>';
 if (BOT.note) $('#note').innerHTML = up + '<span>' + fmt(BOT.note) + '</span>' + up; else $('#note').remove();
 
 const isUpd = k => /actualiz/i.test(k);
-const ICO = [[/nombre/i, 'fa-signature'], [/edad/i, 'fa-cake-candles'], [/ocupaci|trabajo|oficio/i, 'fa-hat-cowboy'],
-  [/altura|estatura/i, 'fa-ruler-vertical'], [/g[eé]nero|sexo/i, 'fa-venus-mars'], [/cumple|nacimiento/i, 'fa-gift'],
-  [/origen|pa[ií]s/i, 'fa-earth-americas'], [/preferencia|orientaci/i, 'fa-heart']];
+const ICO = [
+  [/nombre/i, 'fa-signature'],
+  [/edad/i, 'fa-cake-candles'],
+  [/ocupaci|trabajo|oficio/i, 'fa-hat-cowboy'],
+  [/altura|estatura/i, 'fa-ruler-vertical'],
+  [/g[eé]nero|sexo/i, 'fa-venus-mars'],
+  [/cumple|nacimiento/i, 'fa-gift'],
+  [/origen|pa[ií]s/i, 'fa-earth-americas'],
+  [/preferencia|orientaci/i, 'fa-heart']
+];
 
 const info = (BOT.data || []).filter(([k]) => !isUpd(k));
-if (info.length) $('#dat').innerHTML = info.map(([k, v, c]) =>
-  `<div class="d"><span class="di"><i class="fas ${esc(c || (ICO.find(([r]) => r.test(k)) || [0, 'fa-star'])[1])}" aria-hidden="true"></i></span><div><em>${esc(k)}</em><b>${fmt(v)}</b></div></div>`).join('');
-else $('#dat').remove();
+if (info.length) {
+  $('#dat').innerHTML = info.map(([k, v, c]) =>
+    `<div class="d"><span class="di"><i class="fas ${esc(c || (ICO.find(([r]) => r.test(k)) || [0, 'fa-star'])[1])}" aria-hidden="true"></i></span><div><em>${esc(k)}</em><b>${fmt(v)}</b></div></div>`
+  ).join('');
+} else {
+  $('#dat').remove();
+}
 
 const paras = list(BOT.desc).concat(list(BOT.role));
 $('#desc').innerHTML =
@@ -105,13 +127,23 @@ $('#ver').innerHTML =
   [...(BOT.side || []), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
   (BOT.inspired ? `<p class="mark"><span>Bot inspirado en ${fmt(BOT.inspired)}.</span></p>` : '');
 
-const PAL = [['#c4b5fd', '#7c5cf0'], ['#ff9bb5', '#e0346c'], ['#ff8a80', '#d62828'], ['#ffc078', '#f76707'],
-             ['#9bf0ff', '#1c9ee0'], ['#ffc2e0', '#f0629a'], ['#c0f0a0', '#37b24d'], ['#ffe58a', '#e8a323']];
+const PAL = [
+  ['#c4b5fd', '#7c5cf0'],
+  ['#ff9bb5', '#e0346c'],
+  ['#ff8a80', '#d62828'],
+  ['#ffc078', '#f76707'],
+  ['#9bf0ff', '#1c9ee0'],
+  ['#ffc2e0', '#f0629a'],
+  ['#c0f0a0', '#37b24d'],
+  ['#ffe58a', '#e8a323']
+];
 
 const RT = BOT.rating || [];
 if (RT.length) {
   $('#rating').innerHTML = RT.map(([i, n, v], k) => {
-    const x = Number(v) || 0, s = Math.max(0, Math.min(5, Math.round((x > 5 ? x / 20 : x) * 2) / 2)), [c1, c2] = PAL[k % PAL.length];
+    const x = Number(v) || 0;
+    const s = Math.max(0, Math.min(5, Math.round((x > 5 ? x / 20 : x) * 2) / 2));
+    const [c1, c2] = PAL[k % PAL.length];
     const bars = [0, 1, 2, 3, 4].map(j => {
       const f = Math.max(0, Math.min(1, s - j));
       return `<i${f > 0 && f < 1 ? ' class="h"' : ''} style="--f:${f * 100}%;--d:${(.5 + (k * 5 + j) * .05).toFixed(2)}s"></i>`;
@@ -120,15 +152,18 @@ if (RT.length) {
       `<div class="rn"><span class="ri" aria-hidden="true">${i}</span><b>${esc(n)}</b><em><i class="fas fa-star" aria-hidden="true"></i> ${s}/5</em></div>` +
       `<div class="bars" role="img" aria-label="${esc(n)}: ${s} de 5">${bars}</div></div>`;
   }).join('');
-} else { $('#rating').remove(); $('.rt').remove(); }
+} else {
+  $('#rating').remove();
+  $('.rt').remove();
+}
 
 $('#plats').innerHTML = (BOT.plats || []).map(([n, i, u]) =>
-  `<a class="pl" href="${esc(u)}" target="_blank" rel="noopener"><i class="fas ${esc(i)}"></i><span>${esc(n)}</span></a>`).join('');
+  `<a class="pl" href="${esc(u)}" target="_blank" rel="noopener"><i class="fas ${esc(i)}"></i><span>${esc(n)}</span></a>`
+).join('');
 
 $('#tags').innerHTML = (BOT.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
 if (!(BOT.tags || []).length) $('#tags').remove();
 
-/* Calendario */
 const BL = (typeof BOTS_LIST !== 'undefined' && Array.isArray(BOTS_LIST)) ? BOTS_LIST : [];
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const sinBot = b => !b || !b.url || !b.imagen || /ejemplo|your_|pr[oó]ximamente/i.test(b.nombre + b.imagen);
@@ -151,31 +186,48 @@ strip.onclick = e => {
 let dia = 0;
 strip.innerHTML = [['Masculinos', ADVIENTO.masculinos], ['Femeninos', ADVIENTO.femeninos]].map(([t, l]) =>
   `<h2 class="sec"><span>${t}</span></h2>` + (l || []).map(n => {
-    const d = ++dia, b = BL.find(x => norm(x.nombre) === norm(n));
+    const d = ++dia;
+    const b = BL.find(x => norm(x.nombre) === norm(n));
     return sinBot(b)
       ? `<button class="bt gf" type="button" data-d="${d}" aria-label="Regalo ${d}: llegará pronto">${regalo}<b>${d}</b><span>Pronto</span></button>`
       : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" loading="lazy"><b>${d}</b><span>${esc(b.nombre)}</span></a>`;
-  }).join('')).join('');
+  }).join('')
+).join('');
 
 $('#sky').innerHTML = Array.from({ length: 18 }, () =>
-  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
+  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 3}s">✦</i>`
+).join('');
 
-/* Reproductor */
-const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
-let si = 0, li = -1;
+const au = $('#au');
+const S = BOT.songs || [];
+const W = $('.win');
+const cv = $('#dimg');
+const LB = $('#lall');
+let si = 0;
+let li = -1;
+
 const fm = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
 const ly = () => ((S[si] && S[si].lyrics) || []).map(l => typeof l === 'string' ? { line: l } : l);
 
 cv.onload = () => cv.classList.add('ok');
 cv.onerror = () => cv.classList.remove('ok');
+
 const setCover = src => {
-  if (!src) { cv.classList.remove('ok'); cv.removeAttribute('src'); return; }
-  if (cv.getAttribute('src') !== src) { cv.classList.remove('ok'); cv.src = src; }
+  if (!src) {
+    cv.classList.remove('ok');
+    cv.removeAttribute('src');
+    return;
+  }
+  if (cv.getAttribute('src') !== src) {
+    cv.classList.remove('ok');
+    cv.src = src;
+  }
 };
 
 function load(i) {
   si = (i + S.length) % S.length;
-  const s = S[si], L = ly();
+  const s = S[si];
+  const L = ly();
   au.src = s.src;
   $('#st').textContent = s.title;
   $('#sa').textContent = s.artist;
@@ -183,34 +235,43 @@ function load(i) {
   LB.innerHTML = L.length
     ? L.map(l => l.line ? `<p>${esc(l.line)}</p>` : '<p class="gap"></p>').join('')
     : '<p class="soon">La letra aparecerá aquí ♪</p>';
-  LB.scrollTop = 0; li = -1;
-  $('#fill').style.width = '0'; $('#cur').textContent = '0:00'; $('#dur').textContent = '0:00';
+  LB.scrollTop = 0;
+  li = -1;
+  $('#fill').style.width = '0';
+  $('#cur').textContent = '0:00';
+  $('#dur').textContent = '0:00';
   $('#trk').setAttribute('aria-valuenow', 0);
 }
 
-const go = d => { load(si + d); au.play().catch(() => {}); };
+const go = d => {
+  load(si + d);
+  au.play().catch(() => {});
+};
 
 if (S.length) {
   $('#pp').onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
   $('#prev').onclick = () => go(-1);
   $('#next').onclick = () => go(1);
-  
+
   au.onplay = au.onpause = () => {
     const p = !au.paused;
-    document.querySelector('.music-player').classList.toggle('playing', p);
+    W.classList.toggle('playing', p);
     $('#pp i').className = 'fas fa-' + (p ? 'pause' : 'play');
   };
-  
+
   au.onended = () => go(1);
   au.onloadedmetadata = () => $('#dur').textContent = fm(au.duration);
+
   au.ontimeupdate = () => {
     $('#cur').textContent = fm(au.currentTime);
     const pc = au.duration ? au.currentTime / au.duration * 100 : 0;
     $('#fill').style.width = pc + '%';
     $('#trk').setAttribute('aria-valuenow', Math.round(pc));
-    
+
     let k = -1;
-    ly().forEach((l, j) => { if (l.time != null && au.currentTime >= l.time) k = j; });
+    ly().forEach((l, j) => {
+      if (l.time != null && au.currentTime >= l.time) k = j;
+    });
     if (k !== li) {
       li = k;
       [...LB.children].forEach((p, j) => p.classList.toggle('on', j === k));
@@ -226,17 +287,31 @@ if (S.length) {
     const r = trk.getBoundingClientRect();
     au.currentTime = Math.min(Math.max(e.clientX - r.left, 0), r.width) / r.width * au.duration;
   };
-  trk.onpointerdown = e => { drag = true; trk.setPointerCapture(e.pointerId); seek(e); };
-  trk.onpointermove = e => { if (drag) seek(e); };
-  trk.onpointerup = trk.onpointercancel = () => { drag = false; };
+  trk.onpointerdown = e => {
+    drag = true;
+    trk.setPointerCapture(e.pointerId);
+    seek(e);
+  };
+  trk.onpointermove = e => {
+    if (drag) seek(e);
+  };
+  trk.onpointerup = trk.onpointercancel = () => {
+    drag = false;
+  };
   trk.onkeydown = e => {
     const d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0;
-    if (d && au.duration) { au.currentTime = Math.min(Math.max(au.currentTime + d, 0), au.duration); e.preventDefault(); }
+    if (d && au.duration) {
+      au.currentTime = Math.min(Math.max(au.currentTime + d, 0), au.duration);
+      e.preventDefault();
+    }
   };
+
   load(0);
+} else {
+  $('.music-player').remove();
+  $('#lyr').remove();
 }
 
-/* Modales */
 let last;
 const open = id => {
   last = document.activeElement;
@@ -245,6 +320,7 @@ const open = id => {
   document.documentElement.classList.add('lock');
   m.querySelector('.x').focus();
 };
+
 const close = () => {
   const m = document.querySelector('.modal.open');
   if (!m) return;
@@ -255,8 +331,10 @@ const close = () => {
 
 $('#wb').onclick = () => open('#m-wel');
 
-$('#ft').textContent = AMIGOS.titulo; $('#fs').textContent = AMIGOS.texto;
-$('#fh').textContent = AMIGOS.gracias; $('#fm').textContent = AMIGOS.mensaje;
+$('#ft').textContent = AMIGOS.titulo;
+$('#fs').textContent = AMIGOS.texto;
+$('#fh').textContent = AMIGOS.gracias;
+$('#fm').textContent = AMIGOS.mensaje;
 $('#fl').innerHTML = (AMIGOS.lista || []).map(([n, r, f, u]) => {
   const t = u ? 'a' : 'div';
   return `<${t} class="fc"${u ? ` href="${esc(u)}" target="_blank" rel="noopener" aria-label="Visitar a ${esc(n)}"` : ''}>` +
@@ -275,7 +353,44 @@ $('#wbody').innerHTML =
   `<div class="sn"><section><h4>(ˊ▽ˋ)! sí</h4><p>${esc(BV.si)}</p></section><section class="no"><h4>(;ˊ∀ˋ) no</h4><p>${esc(BV.no)}</p></section></div>` +
   `<p class="intro cierre">${fmt(BV.cierre)}</p><p class="sign">con mucho amor,<br><span>${esc(BV.nombre)}</span> ♡</p>`;
 
-document.querySelectorAll('.modal').forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) close(); });
+const FIT = { min: 10, max: 14, maxCel: 13 };
+
+function fit() {
+  const w = $('.win');
+  const b = getComputedStyle(document.body);
+  w.style.fontSize = '';
+  w.style.minHeight = '0';
+  if (innerWidth > innerHeight) {
+    w.style.minHeight = '';
+    return;
+  }
+  const room = innerHeight - parseFloat(b.paddingTop) - parseFloat(b.paddingBottom);
+  const top = innerWidth < 760 ? FIT.maxCel : FIT.max;
+  let f = parseFloat(getComputedStyle(w).fontSize);
+  for (let n = 0; n < 6; n++) {
+    const g = Math.min(top, Math.max(FIT.min, f * room / w.offsetHeight));
+    if (Math.abs(g - f) < .15) break;
+    w.style.fontSize = (f = g) + 'px';
+  }
+  w.style.minHeight = room + 'px';
+}
+
+let ft;
+const refit = () => {
+  clearTimeout(ft);
+  ft = setTimeout(fit, 120);
+};
+
+addEventListener('resize', refit);
+addEventListener('orientationchange', refit);
+addEventListener('load', fit);
+if (document.fonts) document.fonts.ready.then(fit);
+fit();
+
+document.querySelectorAll('.modal').forEach(m => m.onclick = e => {
+  if (e.target === m || e.target.closest('.x')) close();
+});
+
 addEventListener('keydown', e => {
   if (e.key === 'Escape') return close();
   if (e.key !== 'Tab') return;
@@ -283,7 +398,13 @@ addEventListener('keydown', e => {
   if (!m) return;
   const f = [...m.querySelectorAll('button,a[href]')];
   if (!f.length) return;
-  const a = f[0], z = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); }
-  else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
+  const a = f[0];
+  const z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) {
+    z.focus();
+    e.preventDefault();
+  } else if (!e.shiftKey && document.activeElement === z) {
+    a.focus();
+    e.preventDefault();
+  }
 });
