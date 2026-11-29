@@ -13,7 +13,7 @@
 <body>
 <div id="sky" aria-hidden="true"></div>
 
-<!-- regalo de Navidad -->
+<!-- regalo de Navidad: se dibuja una vez y se reutiliza en cada puerta sin bot -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#d42a6b"/></linearGradient>
@@ -45,104 +45,91 @@
 
 <main class="win"><div class="in">
 
-  <!-- barra de navegador -->
+  <!-- 1 · barra de navegador -->
   <header class="bar">
     <div class="url"><span id="url"></span></div>
     <button class="tab fr" id="fb" type="button" aria-label="Abrir amigos creadores"><svg aria-hidden="true"><use href="#amigos"/></svg></button>
     <button class="tab" id="wb" type="button" aria-label="Abrir mensaje de bienvenida"><i class="fas fa-envelope-open-text"></i></button>
   </header>
 
-  <!-- cuerpo principal: 3 columnas -->
-  <section class="body">
+  <!-- 2 · datos en tarjetas con icono -->
+  <section class="dat" id="dat" aria-label="Datos del personaje"></section>
+
+  <!-- 3 · contenido principal: 2 columnas -->
+  <section class="content">
     
-    <!-- COLUMNA IZQUIERDA: Datos + Reproductor -->
-    <div class="col-left">
-      <!-- datos en tarjetas con icono -->
-      <section class="dat" id="dat" aria-label="Datos del personaje"></section>
-
-      <!-- REPRODUCTOR MEJORADO -->
-      <div class="music-player">
-        <div class="player-visual">
-          <div class="disc-container">
-            <div class="disc-glow"></div>
-            <div class="cover-wrapper">
-              <span class="disc" aria-hidden="true">
-                <div class="disc-inner">
-                  <i class="fas fa-music"></i>
-                </div>
-              </span>
-              <img id="dimg" class="cover-img" alt="">
-            </div>
-          </div>
-          
-          <!-- barras de audio animadas -->
-          <div class="audio-bars">
-            <span style="--i:1"></span>
-            <span style="--i:2"></span>
-            <span style="--i:3"></span>
-            <span style="--i:4"></span>
-            <span style="--i:5"></span>
-            <span style="--i:6"></span>
-            <span style="--i:7"></span>
-          </div>
-        </div>
-
-        <div class="player-info">
-          <p id="st" class="song-title"></p>
-          <small id="sa" class="song-artist"></small>
-        </div>
-
-        <div class="player-controls">
-          <button id="prev" type="button" aria-label="Anterior"><i class="fas fa-backward-step"></i></button>
-          <button id="pp" class="btn-play" type="button" aria-label="Reproducir o pausar"><i class="fas fa-play"></i></button>
-          <button id="next" type="button" aria-label="Siguiente"><i class="fas fa-forward-step"></i></button>
-        </div>
-
-        <div class="player-progress">
-          <span id="cur" class="time-current">0:00</span>
-          <div class="track" id="trk" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="track-bg"></div>
-            <div class="track-fill" id="fill"></div>
-            <div class="track-thumb"></div>
-          </div>
-          <span id="dur" class="time-duration">0:00</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- COLUMNA CENTRO: Título + Descripción + Rating + Etiquetas -->
-    <div class="col-center">
+    <!-- COLUMNA IZQUIERDA: nombre, frase, rating, reproductor + lyrics -->
+    <div class="left-col">
+      
       <h1 id="name"></h1>
       
       <div class="desc" id="desc"></div>
-
-      <div class="rating-section">
-        <h2 class="rt">Rating</h2>
-        <div class="rating" id="rating"></div>
+      
+      <h2 class="rt">Rating</h2>
+      <div class="rating" id="rating"></div>
+      
+      <!-- REPRODUCTOR + LYRICS en grid horizontal -->
+      <div class="music-section">
+        
+        <!-- Reproductor estilo "tarjeta de teléfono" -->
+        <div class="player-card">
+          <div class="player-top">
+            <div class="cover-art">
+              <span class="disc" aria-hidden="true"><i class="fas fa-music"></i></span>
+              <img id="dimg" alt="" class="cover-img">
+            </div>
+            <button class="fav-btn" aria-label="Me gusta"><i class="far fa-heart"></i></button>
+          </div>
+          
+          <div class="track-info">
+            <p id="st" class="track-title"></p>
+            <small id="sa" class="track-artist"></small>
+          </div>
+          
+          <!-- Visualizador de ondas (decorativo) -->
+          <div class="wave-viz" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          
+          <div class="progress-section">
+            <span id="cur" class="time-cur">0:00</span>
+            <div class="track" id="trk" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <i id="fill"></i>
+            </div>
+            <span id="dur" class="time-dur">0:00</span>
+          </div>
+          
+          <div class="controls">
+            <button id="prev" type="button" aria-label="Anterior" class="ctrl-btn"><i class="fas fa-backward-step"></i></button>
+            <button id="pp" class="ctrl-btn play-btn" type="button" aria-label="Reproducir o pausar"><i class="fas fa-play"></i></button>
+            <button id="next" type="button" aria-label="Siguiente" class="ctrl-btn"><i class="fas fa-forward-step"></i></button>
+          </div>
+        </div>
+        
+        <!-- Panel de lyrics -->
+        <div class="lyrics-panel" id="lyr">
+          <h3><i class="fas fa-music"></i> Letra</h3>
+          <div id="lall" class="lyrics-scroll"></div>
+        </div>
+        
       </div>
-
+      
       <div class="tags" id="tags"></div>
+      
     </div>
-
-    <!-- COLUMNA DERECHA: Foto + Links + Lyrics -->
-    <div class="col-right">
+    
+    <!-- COLUMNA DERECHA: foto y enlaces -->
+    <aside class="right-col">
       <div class="ver" id="ver"></div>
-      
       <figure class="photo"><img id="img" alt="Retrato del personaje"></figure>
-      
       <nav class="plats" id="plats" aria-label="Dónde chatear con el bot"></nav>
-
-      <!-- LYRICS PANEL -->
-      <div class="lyrics-panel" id="lyr">
-        <h3><i class="fas fa-music"></i> Letra <i class="fas fa-music"></i></h3>
-        <div id="lall" class="lyrics-content"></div>
-      </div>
-    </div>
-
+    </aside>
+    
   </section>
 
-  <!-- calendario de adviento al final -->
-  <section class="calendar-section">
+  <!-- 4 · calendario de adviento (compacto al final) -->
+  <section class="cal-section">
     <aside class="note" id="note"></aside>
     <nav class="strip" id="strip" aria-label="Calendario de adviento" tabindex="0"></nav>
   </section>
@@ -169,7 +156,7 @@
   </div>
 </div>
 
-<!-- ventana: regalo sorpresa -->
+<!-- ventana: regalo que todavía no llega -->
 <div class="modal" id="m-gift" role="dialog" aria-modal="true" aria-label="Regalo sorpresa">
   <div class="card letter">
     <button class="x" type="button" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
