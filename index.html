@@ -52,86 +52,74 @@
 
   <section class="dat" id="dat" aria-label="Datos del personaje"></section>
 
-  <section class="body-new">
-    
-    <!-- Columna izquierda: Nombre, frase, rating -->
+  <section class="body-grid">
+    <!-- Columna Izquierda: Info + Rating -->
     <div class="col-left">
       <h1 id="name"></h1>
       <div class="desc" id="desc"></div>
       
-      <div class="rating-section">
-        <h2 class="rt">Rating</h2>
-        <div class="rating" id="rating"></div>
-      </div>
+      <h2 class="rt">Rating</h2>
+      <div class="rating" id="rating"></div>
     </div>
 
-    <!-- Columna centro: Foto y reproductor -->
+    <!-- Columna Centro: Foto -->
     <div class="col-center">
       <div class="ver" id="ver"></div>
       <figure class="photo"><img id="img" alt="Retrato del personaje"></figure>
-      
-      <!-- Reproductor de música mejorado -->
-      <div class="music-player">
-        <div class="player-top">
-          <div class="album-art">
-            <div class="vinyl" id="vinyl">
-              <div class="vinyl-center">
-                <i class="fas fa-music"></i>
-              </div>
-            </div>
-            <img id="dimg" class="cover-img" alt="">
+      <nav class="plats" id="plats" aria-label="Dónde chatear con el bot"></nav>
+    </div>
+
+    <!-- Columna Derecha: Reproductor + Lyrics -->
+    <div class="col-right">
+      <div class="player-modern">
+        <div class="player-header">
+          <div class="cover-modern">
+            <span class="disc-modern" aria-hidden="true"><i class="fas fa-music"></i></span>
+            <img id="dimg" alt="">
           </div>
-          
-          <div class="song-info">
-            <p class="song-title" id="st"></p>
-            <p class="song-artist" id="sa"></p>
+          <div class="pinfo-modern">
+            <p id="st"></p>
+            <small id="sa"></small>
           </div>
         </div>
 
-        <div class="visualizer" id="visualizer">
-          <span></span><span></span><span></span><span></span><span></span>
-          <span></span><span></span><span></span><span></span><span></span>
+        <div class="wave-visual" aria-hidden="true">
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
+          <div class="wave-bar"></div>
         </div>
 
-        <div class="progress-section">
-          <span class="time-current" id="cur">0:00</span>
-          <div class="progress-bar" id="trk" role="slider" tabindex="0" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="progress-fill" id="fill"></div>
+        <div class="prog-modern">
+          <span id="cur">0:00</span>
+          <div class="track-modern" id="trk" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <i id="fill"></i>
           </div>
-          <span class="time-total" id="dur">0:00</span>
+          <span id="dur">0:00</span>
         </div>
 
-        <div class="player-controls">
+        <div class="ctl-modern">
           <button id="prev" type="button" aria-label="Anterior"><i class="fas fa-backward-step"></i></button>
-          <button id="pp" class="play-btn" type="button" aria-label="Reproducir"><i class="fas fa-play"></i></button>
+          <button id="pp" class="pp-modern" type="button" aria-label="Reproducir o pausar"><i class="fas fa-play"></i></button>
           <button id="next" type="button" aria-label="Siguiente"><i class="fas fa-forward-step"></i></button>
         </div>
       </div>
 
-      <nav class="plats" id="plats" aria-label="Plataformas"></nav>
-    </div>
-
-    <!-- Columna derecha: Letra de la canción -->
-    <div class="col-right">
-      <div class="lyrics-container">
-        <h3 class="lyrics-title">
-          <i class="fas fa-music"></i>
-          Letra
-          <i class="fas fa-music"></i>
-        </h3>
-        <div class="lyrics-scroll" id="lall"></div>
+      <div class="lyr-modern" id="lyr">
+        <h3><i class="fas fa-music"></i> Letra</h3>
+        <div id="lall"></div>
       </div>
     </div>
-
   </section>
 
   <!-- Etiquetas -->
-  <div class="tags-wrapper">
+  <div class="tags-section">
     <div class="tags" id="tags"></div>
   </div>
 
-  <!-- Calendario -->
-  <section class="calendar-section">
+  <!-- Calendario de Adviento -->
+  <section class="cal">
     <aside class="note" id="note"></aside>
     <nav class="strip" id="strip" aria-label="Calendario de adviento" tabindex="0"></nav>
   </section>
