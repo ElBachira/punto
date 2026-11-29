@@ -29,17 +29,7 @@ const BOT = {
     artist: "The Handsome Family",
     src: "song.mp3",
     cover: "",
-    lyrics: [
-      {line: "From the dusty mesa", time: 0},
-      {line: "Her looming shadow grows", time: 3.5},
-      {line: "Hidden in the branches", time: 7},
-      {line: "Of the poison creosote", time: 10.5},
-      {},
-      {line: "She twines her spines up slowly", time: 15},
-      {line: "Towards the boiling sun", time: 19},
-      {line: "And when I touched her skin", time: 22.5},
-      {line: "My fingers ran with blood", time: 26}
-    ]
+    lyrics: []
   }]
 };
 
@@ -153,18 +143,25 @@ strip.onclick = e => {
   open('#m-gift');
 };
 
+// INCLUIR TODOS LOS BOTS (masculinos + femeninos)
 let dia = 0;
-const allBots = [...ADVIENTO.masculinos, ...ADVIENTO.femeninos];
-strip.innerHTML = [['Masculinos', ADVIENTO.masculinos], ['Femeninos', ADVIENTO.femeninos]].map(([t, l]) =>
-  `<h2 class="sec"><span>${t}</span></h2>` + (l || []).map(n => {
+const todosBots = [
+  ['Masculinos', ADVIENTO.masculinos || []],
+  ['Femeninos', ADVIENTO.femeninos || []]
+];
+
+strip.innerHTML = todosBots.map(([t, l]) => {
+  if (!l || l.length === 0) return '';
+  return `<h2 class="sec"><span>${t}</span></h2>` + (l || []).map(n => {
     const d = ++dia, b = BL.find(x => norm(x.nombre) === norm(n));
     return sinBot(b)
       ? `<button class="bt gf" type="button" data-d="${d}" aria-label="Regalo ${d}: llegará pronto">${regalo}<b>${d}</b><span>Pronto</span></button>`
       : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" loading="lazy"><b>${d}</b><span>${esc(b.nombre)}</span></a>`;
-  }).join('')).join('');
+  }).join('');
+}).join('');
 
 $('#sky').innerHTML = Array.from({ length: 16 }, () =>
-  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
+  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${9 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
 
 const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
 let si = 0, li = -1;
@@ -200,7 +197,7 @@ if (S.length) {
   $('#prev').onclick = () => go(-1);
   $('#next').onclick = () => go(1);
   
-  // BOTÓN FAVORITO CON ESTADO
+  // BOTÓN DE FAVORITOS CON ESTADO ACTIVO
   const favBtn = $('#favBtn');
   favBtn.onclick = () => favBtn.classList.toggle('active');
   
