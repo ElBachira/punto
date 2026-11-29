@@ -29,14 +29,12 @@ const BOT = {
     artist: "The Handsome Family",
     src: "song.mp3",
     cover: "",
-    lyrics: []
+    lyrics: [
+      // Letra con tiempos → ["m:ss", "texto"]  (usa "" para dejar un espacio en blanco)
+      // ["0:14", "Primera línea de tu letra"],
+      // ["0:21", "Segunda línea de tu letra"],
+    ]
   }]
-};
-
-const ADVIENTO = {
-  masculinos: ["Alejandro", "Altherian", "Bowser", "Brahms", "Drexler", "Elisha", "Evress", "Freterhard", "Haru",
-               "Ichirou", "Ismen", "Ivaren", "Jack Heart", "Jaufré", "Jessamy", "Juan", "Kardi", "Lenny"],
-  femeninos: ["Altheris", "Ismene", "Jessamell", "Oka", "Valentina"]
 };
 
 const BIENVENIDA = {
@@ -139,34 +137,50 @@ strip.addEventListener('error', e => {
 strip.onclick = e => {
   const g = e.target.closest('.gf[data-d]');
   if (!g) return;
-  $('#gt').textContent = 'Regalo ' + g.dataset.d;
+  $('#gt').textContent = 'Regalo sorpresa';
   open('#m-gift');
 };
 
-// INCLUIR TODOS LOS BOTS (masculinos + femeninos)
-let dia = 0;
-const todosBots = [
-  ['Masculinos', ADVIENTO.masculinos || []],
-  ['Femeninos', ADVIENTO.femeninos || []]
-];
+const GR = [['Masculinos', 'm', b => norm(b.genero) !== 'femenino'], ['Femeninos', 'f', b => norm(b.genero) === 'femenino']];
+strip.innerHTML = GR.map(([t, k, f]) => {
+  const l = BL.filter(f);
+  return l.length ? `<section class="grp ${k}"><h2 class="sec"><span>${t}</span></h2><div class="tiles">` +
+    l.map((b, i) => sinBot(b)
+      ? `<button class="bt gf" type="button" data-d="${i + 1}" aria-label="Regalo sorpresa: llegará pronto">${regalo}<span>Pronto</span></button>`
+      : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" decoding="async"><span>${esc(b.nombre)}</span></a>`).join('') + '</div></section>' : '';
+}).join('') || '<p class="empty">Los bots aparecerán aquí ♡</p>';
 
-strip.innerHTML = todosBots.map(([t, l]) => {
-  if (!l || l.length === 0) return '';
-  return `<h2 class="sec"><span>${t}</span></h2>` + (l || []).map(n => {
-    const d = ++dia, b = BL.find(x => norm(x.nombre) === norm(n));
-    return sinBot(b)
-      ? `<button class="bt gf" type="button" data-d="${d}" aria-label="Regalo ${d}: llegará pronto">${regalo}<b>${d}</b><span>Pronto</span></button>`
-      : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" loading="lazy"><b>${d}</b><span>${esc(b.nombre)}</span></a>`;
-  }).join('');
-}).join('');
+/* elige columnas y alto de las tarjetas para que TODOS los bots quepan sin scroll */
+const fit = () => {
+  const gs = [...strip.querySelectorAll('.grp')];
+  if (!gs.length || !strip.clientWidth) return;
+  const gap = parseFloat(getComputedStyle(gs[0].lastElementChild).rowGap) || 3;
+  const sg = parseFloat(getComputedStyle(strip).rowGap) || 3;
+  const hh = gs.reduce((a, g) => a + g.firstElementChild.offsetHeight, 0);
+  const ns = gs.map(g => g.lastElementChild.children.length);
+  const W = strip.clientWidth, H = strip.clientHeight - hh - sg * (gs.length - 1);
+  let best = null;
+  for (let c = 3; c <= 16; c++) {
+    const R = ns.reduce((a, n) => a + Math.ceil(n / c), 0);
+    const w = (W - gap * (c - 1)) / c, h = (H - gap * R) / R, s = Math.min(w, h);
+    if (!best || s > best.s) best = { s, c, h: Math.min(h, w * 1.35) };
+  }
+  strip.style.setProperty('--c', best.c);
+  strip.style.setProperty('--th', Math.max(best.h, 30) + 'px');
+};
+new ResizeObserver(fit).observe(strip);
+fit();
 
-$('#sky').innerHTML = Array.from({ length: 16 }, () =>
-  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${9 + Math.random() * 14}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
+$('#sky').innerHTML = Array.from({ length: 18 }, () =>
+  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
 
 const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
 let si = 0, li = -1;
 const fm = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
-const ly = () => ((S[si] && S[si].lyrics) || []).map(l => typeof l === 'string' ? { line: l } : l);
+const secs = t => typeof t === 'string' ? t.split(':').reduce((a, n) => a * 60 + (parseFloat(n) || 0), 0) : t;
+const ly = () => ((S[si] && S[si].lyrics) || []).map(l =>
+  Array.isArray(l) ? { time: secs(l[0]), line: l[1] } :
+  typeof l === 'string' ? { line: l } : { ...l, time: l.time == null ? null : secs(l.time) });
 
 cv.onload = () => cv.classList.add('ok');
 cv.onerror = () => cv.classList.remove('ok');
@@ -183,24 +197,28 @@ function load(i) {
   $('#sa').textContent = s.artist;
   setCover(s.cover);
   LB.innerHTML = L.length
-    ? L.map(l => l.line ? `<p>${esc(l.line)}</p>` : '<p class="gap"></p>').join('')
+    ? L.map(l => l.line ? `<p${l.time != null ? ` data-t="${l.time}"` : ''}>${esc(l.line)}</p>` : '<p class="gap"></p>').join('')
     : '<p class="soon">La letra aparecerá aquí ♪</p>';
   LB.scrollTop = 0; li = -1;
-  $('#lyr').hidden = !L.length;
   $('#fill').style.width = '0'; $('#cur').textContent = '0:00'; $('#dur').textContent = '0:00';
   $('#trk').setAttribute('aria-valuenow', 0);
 }
 const go = d => { load(si + d); au.play().catch(() => {}); };
 
 if (S.length) {
+  const fav = $('.fav-btn');
+  fav.onclick = () => {
+    const on = fav.classList.toggle('active');
+    fav.setAttribute('aria-pressed', on);
+    fav.firstElementChild.className = (on ? 'fas' : 'far') + ' fa-heart';
+  };
+  LB.onclick = e => {
+    const p = e.target.closest('p[data-t]');
+    if (p && au.duration) au.currentTime = +p.dataset.t;
+  };
   $('#pp').onclick = () => au.paused ? au.play().catch(() => {}) : au.pause();
   $('#prev').onclick = () => go(-1);
   $('#next').onclick = () => go(1);
-  
-  // BOTÓN DE FAVORITOS CON ESTADO ACTIVO
-  const favBtn = $('#favBtn');
-  favBtn.onclick = () => favBtn.classList.toggle('active');
-  
   au.onplay = au.onpause = () => {
     const p = !au.paused;
     document.querySelector('.player-card').classList.toggle('playing', p);
@@ -239,8 +257,7 @@ if (S.length) {
   };
   load(0);
 } else {
-  $('.player-card').remove();
-  $('#lyr').remove();
+  $('.music-section').remove();
 }
 
 let last;
