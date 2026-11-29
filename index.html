@@ -13,6 +13,7 @@
 <body>
 <div id="sky" aria-hidden="true"></div>
 
+<!-- regalo de Navidad -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#d42a6b"/></linearGradient>
@@ -44,89 +45,111 @@
 
 <main class="win"><div class="in">
 
+  <!-- barra de navegador -->
   <header class="bar">
     <div class="url"><span id="url"></span></div>
     <button class="tab fr" id="fb" type="button" aria-label="Abrir amigos creadores"><svg aria-hidden="true"><use href="#amigos"/></svg></button>
     <button class="tab" id="wb" type="button" aria-label="Abrir mensaje de bienvenida"><i class="fas fa-envelope-open-text"></i></button>
   </header>
 
-  <section class="dat" id="dat" aria-label="Datos del personaje"></section>
-
-  <section class="body-grid">
-    <!-- Columna Izquierda: Info + Rating -->
+  <!-- cuerpo principal: 3 columnas -->
+  <section class="body">
+    
+    <!-- COLUMNA IZQUIERDA: Datos + Reproductor -->
     <div class="col-left">
-      <h1 id="name"></h1>
-      <div class="desc" id="desc"></div>
-      
-      <h2 class="rt">Rating</h2>
-      <div class="rating" id="rating"></div>
-    </div>
+      <!-- datos en tarjetas con icono -->
+      <section class="dat" id="dat" aria-label="Datos del personaje"></section>
 
-    <!-- Columna Centro: Foto -->
-    <div class="col-center">
-      <div class="ver" id="ver"></div>
-      <figure class="photo"><img id="img" alt="Retrato del personaje"></figure>
-      <nav class="plats" id="plats" aria-label="Dónde chatear con el bot"></nav>
-    </div>
-
-    <!-- Columna Derecha: Reproductor + Lyrics -->
-    <div class="col-right">
-      <div class="player-modern">
-        <div class="player-header">
-          <div class="cover-modern">
-            <span class="disc-modern" aria-hidden="true"><i class="fas fa-music"></i></span>
-            <img id="dimg" alt="">
+      <!-- REPRODUCTOR MEJORADO -->
+      <div class="music-player">
+        <div class="player-visual">
+          <div class="disc-container">
+            <div class="disc-glow"></div>
+            <div class="cover-wrapper">
+              <span class="disc" aria-hidden="true">
+                <div class="disc-inner">
+                  <i class="fas fa-music"></i>
+                </div>
+              </span>
+              <img id="dimg" class="cover-img" alt="">
+            </div>
           </div>
-          <div class="pinfo-modern">
-            <p id="st"></p>
-            <small id="sa"></small>
+          
+          <!-- barras de audio animadas -->
+          <div class="audio-bars">
+            <span style="--i:1"></span>
+            <span style="--i:2"></span>
+            <span style="--i:3"></span>
+            <span style="--i:4"></span>
+            <span style="--i:5"></span>
+            <span style="--i:6"></span>
+            <span style="--i:7"></span>
           </div>
         </div>
 
-        <div class="wave-visual" aria-hidden="true">
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
-          <div class="wave-bar"></div>
+        <div class="player-info">
+          <p id="st" class="song-title"></p>
+          <small id="sa" class="song-artist"></small>
         </div>
 
-        <div class="prog-modern">
-          <span id="cur">0:00</span>
-          <div class="track-modern" id="trk" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <i id="fill"></i>
-          </div>
-          <span id="dur">0:00</span>
-        </div>
-
-        <div class="ctl-modern">
+        <div class="player-controls">
           <button id="prev" type="button" aria-label="Anterior"><i class="fas fa-backward-step"></i></button>
-          <button id="pp" class="pp-modern" type="button" aria-label="Reproducir o pausar"><i class="fas fa-play"></i></button>
+          <button id="pp" class="btn-play" type="button" aria-label="Reproducir o pausar"><i class="fas fa-play"></i></button>
           <button id="next" type="button" aria-label="Siguiente"><i class="fas fa-forward-step"></i></button>
         </div>
-      </div>
 
-      <div class="lyr-modern" id="lyr">
-        <h3><i class="fas fa-music"></i> Letra</h3>
-        <div id="lall"></div>
+        <div class="player-progress">
+          <span id="cur" class="time-current">0:00</span>
+          <div class="track" id="trk" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="track-bg"></div>
+            <div class="track-fill" id="fill"></div>
+            <div class="track-thumb"></div>
+          </div>
+          <span id="dur" class="time-duration">0:00</span>
+        </div>
       </div>
     </div>
+
+    <!-- COLUMNA CENTRO: Título + Descripción + Rating + Etiquetas -->
+    <div class="col-center">
+      <h1 id="name"></h1>
+      
+      <div class="desc" id="desc"></div>
+
+      <div class="rating-section">
+        <h2 class="rt">Rating</h2>
+        <div class="rating" id="rating"></div>
+      </div>
+
+      <div class="tags" id="tags"></div>
+    </div>
+
+    <!-- COLUMNA DERECHA: Foto + Links + Lyrics -->
+    <div class="col-right">
+      <div class="ver" id="ver"></div>
+      
+      <figure class="photo"><img id="img" alt="Retrato del personaje"></figure>
+      
+      <nav class="plats" id="plats" aria-label="Dónde chatear con el bot"></nav>
+
+      <!-- LYRICS PANEL -->
+      <div class="lyrics-panel" id="lyr">
+        <h3><i class="fas fa-music"></i> Letra <i class="fas fa-music"></i></h3>
+        <div id="lall" class="lyrics-content"></div>
+      </div>
+    </div>
+
   </section>
 
-  <!-- Etiquetas -->
-  <div class="tags-section">
-    <div class="tags" id="tags"></div>
-  </div>
-
-  <!-- Calendario de Adviento -->
-  <section class="cal">
+  <!-- calendario de adviento al final -->
+  <section class="calendar-section">
     <aside class="note" id="note"></aside>
     <nav class="strip" id="strip" aria-label="Calendario de adviento" tabindex="0"></nav>
   </section>
 
 </div></main>
 
-<!-- Modales -->
+<!-- ventana: bienvenida -->
 <div class="modal" id="m-wel" role="dialog" aria-modal="true" aria-label="Bienvenidos">
   <div class="card wel">
     <button class="x" type="button" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
@@ -134,6 +157,7 @@
   </div>
 </div>
 
+<!-- ventana: amigos creadores -->
 <div class="modal" id="m-fr" role="dialog" aria-modal="true" aria-label="Amigos creadores">
   <div class="card frs">
     <button class="x" type="button" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
@@ -145,6 +169,7 @@
   </div>
 </div>
 
+<!-- ventana: regalo sorpresa -->
 <div class="modal" id="m-gift" role="dialog" aria-modal="true" aria-label="Regalo sorpresa">
   <div class="card letter">
     <button class="x" type="button" aria-label="Cerrar"><i class="fas fa-xmark"></i></button>
