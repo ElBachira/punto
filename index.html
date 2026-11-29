@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#fdeef4">
 <title>Felipe Moreno Gonzaga · Bachira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Parisienne&family=Patrick+Hand&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Parisienne&family=Patrick+Hand&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -55,10 +55,10 @@
   <!-- 2 · datos en tarjetas con icono -->
   <section class="dat" id="dat" aria-label="Datos del personaje"></section>
 
-  <!-- 3 · contenido principal: 3 columnas optimizadas -->
+  <!-- 3 · contenido principal: 2 columnas -->
   <section class="content">
     
-    <!-- COLUMNA IZQUIERDA: nombre, frase, rating -->
+    <!-- COLUMNA IZQUIERDA: nombre, frase, rating, reproductor + lyrics -->
     <div class="left-col">
       
       <h1 id="name"></h1>
@@ -67,13 +67,6 @@
       
       <h2 class="rt">Rating</h2>
       <div class="rating" id="rating"></div>
-      
-      <div class="tags" id="tags"></div>
-      
-    </div>
-    
-    <!-- COLUMNA CENTRO: reproductor + lyrics -->
-    <div class="center-col">
       
       <!-- REPRODUCTOR + LYRICS en grid horizontal -->
       <div class="music-section">
@@ -94,7 +87,7 @@
           </div>
           
           <!-- Visualizador de ondas (decorativo) -->
-          <div class="wave-viz" aria-hidden="true">
+          <div class="wave-viz" id="waveViz" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span>
             <span></span><span></span><span></span><span></span><span></span>
           </div>
@@ -121,6 +114,8 @@
         </div>
         
       </div>
+      
+      <div class="tags" id="tags"></div>
       
     </div>
     
