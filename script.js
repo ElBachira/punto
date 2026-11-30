@@ -101,8 +101,8 @@ $('#ver').innerHTML =
   [...(BOT.side || []), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
   (BOT.inspired ? `<p class="mark"><span>Bot inspirado en ${fmt(BOT.inspired)}.</span></p>` : '');
 
-const PAL = [['#c4b5fd', '#7c5cf0'], ['#ff9bb5', '#e0346c'], ['#ff8a80', '#d62828'], ['#ffc078', '#f76707'],
-             ['#9bf0ff', '#1c9ee0'], ['#ffc2e0', '#f0629a'], ['#c0f0a0', '#37b24d'], ['#ffe58a', '#e8a323']];
+const PAL = [['#d3ecb8', '#6fae5a'], ['#aecde0', '#4a7f9a'], ['#f4ae98', '#c4553f'], ['#fad28f', '#d9922b'],
+             ['#a4e6d6', '#2f9c8a'], ['#fbe3cc', '#e79a78'], ['#c0f0a0', '#37b24d'], ['#ffe58a', '#e8a323']];
 const RT = BOT.rating || [];
 if (RT.length) {
   $('#rating').innerHTML = RT.map(([i, n, v], k) => {
@@ -171,8 +171,11 @@ const fit = () => {
 new ResizeObserver(fit).observe(strip);
 fit();
 
-$('#sky').innerHTML = Array.from({ length: 18 }, () =>
-  `<i class="sp" style="left:${Math.random() * 100}%;top:${Math.random() * 100}%;font-size:${10 + Math.random() * 16}px;animation-delay:-${Math.random() * 3}s">✦</i>`).join('');
+/* bosque: hojas que flotan + luciérnagas */
+const rnd = (a, b) => a + Math.random() * (b - a);
+$('#sky').innerHTML = Array.from({ length: 26 }, (_, k) => k < 11
+  ? `<i class="sp lf fas fa-leaf" style="left:${rnd(0, 96)}%;top:${rnd(-4, 94)}%;font-size:${rnd(11, 24)}px;--r:${rnd(-40, 40)}deg;animation-duration:${rnd(9, 17)}s;animation-delay:-${rnd(0, 12)}s"></i>`
+  : `<i class="sp ff" style="left:${rnd(2, 98)}%;top:${rnd(2, 98)}%;--s:${rnd(3, 7)}px;animation-duration:${rnd(2.6, 5.2)}s;animation-delay:-${rnd(0, 5)}s"></i>`).join('');
 
 const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
 let si = 0, li = -1;
