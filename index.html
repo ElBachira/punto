@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#fdeef4">
+<meta name="theme-color" content="#2e3f34">
 <title>Felipe Moreno Gonzaga · Bachira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Parisienne&family=Patrick+Hand&family=Press+Start+2P&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="https://i.postimg.cc/htkvLPyz/file-00000000083481f69ca4895b53bdf425.png">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <div id="sky" aria-hidden="true"></div>
@@ -16,11 +17,11 @@
 <!-- regalo de Navidad: se dibuja una vez y se reutiliza en cada puerta sin bot -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8db4"/><stop offset="1" stop-color="#d42a6b"/></linearGradient>
-    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb8d2"/><stop offset="1" stop-color="#f0629a"/></linearGradient>
-    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e8a323"/></linearGradient>
+    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9a07f"/><stop offset="1" stop-color="#b4583f"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d3b4"/><stop offset="1" stop-color="#e08f6b"/></linearGradient>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf0c8"/><stop offset="1" stop-color="#e3b45f"/></linearGradient>
     <symbol id="gift" viewBox="0 0 64 64">
-      <g stroke="#2a0a1d" stroke-width="1.6" stroke-linejoin="round">
+      <g stroke="#10201a" stroke-width="1.6" stroke-linejoin="round">
         <rect x="11" y="32" width="42" height="25" rx="4" fill="url(#gA)"/>
         <rect x="8" y="23" width="48" height="12" rx="3.5" fill="url(#gB)"/>
         <rect x="28" y="23" width="8" height="34" fill="url(#gC)"/>
@@ -33,10 +34,10 @@
         <path d="M8 7l.9 2.1L11 10l-2.1.9L8 13l-.9-2.1L5 10l2.1-.9Z"/>
         <circle cx="46" cy="51" r="1.5"/><circle cx="20" cy="53" r="1.1"/>
       </g>
-      <path d="M58 3l.9 2.1L61 6l-2.1.9L58 9l-.9-2.1L55 6l2.1-.9Z" fill="#fff3b0"/>
+      <path d="M58 3l.9 2.1L61 6l-2.1.9L58 9l-.9-2.1L55 6l2.1-.9Z" fill="#fdf0c8"/>
     </symbol>
     <symbol id="amigos" viewBox="0 0 24 24">
-      <path fill="#ff4f9a" d="M12 8.2C9.3 6.4 7.9 5 7.9 3.6c0-1.1.8-1.9 1.9-1.9.9 0 1.7.5 2.2 1.3.5-.8 1.3-1.3 2.2-1.3 1.1 0 1.9.8 1.9 1.9 0 1.4-1.4 2.8-4.1 4.6z"/>
+      <path fill="#e8836a" d="M12 8.2C9.3 6.4 7.9 5 7.9 3.6c0-1.1.8-1.9 1.9-1.9.9 0 1.7.5 2.2 1.3.5-.8 1.3-1.3 2.2-1.3 1.1 0 1.9.8 1.9 1.9 0 1.4-1.4 2.8-4.1 4.6z"/>
       <circle cx="8" cy="11.6" r="3" fill="currentColor"/><path fill="currentColor" d="M2 21.6c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6z"/>
       <g fill="currentColor" opacity=".78"><circle cx="16.6" cy="12.3" r="2.4"/><path d="M15.3 16.3c.4-.1.8-.2 1.3-.2 2.9 0 5.2 1.9 5.2 5.5h-5.5c0-2-.4-3.8-1-5.3z"/></g>
     </symbol>
@@ -171,6 +172,6 @@
 
 <audio id="au" preload="none"></audio>
 <script src="https://elbachira.github.io/bots.js?v=1.0"></script>
-<script src="script.js"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>
