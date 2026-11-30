@@ -155,12 +155,13 @@ const fit = () => {
   const gs = [...strip.querySelectorAll('.grp')];
   if (!gs.length || !strip.clientWidth) return;
   const gap = parseFloat(getComputedStyle(gs[0].lastElementChild).rowGap) || 3;
+  const gg = parseFloat(getComputedStyle(gs[0]).rowGap) || 3;
   const sg = parseFloat(getComputedStyle(strip).rowGap) || 3;
   const hh = gs.reduce((a, g) => a + g.firstElementChild.offsetHeight, 0);
   const ns = gs.map(g => g.lastElementChild.children.length);
-  const W = strip.clientWidth, H = strip.clientHeight - hh - sg * (gs.length - 1);
+  const W = strip.clientWidth, H = strip.clientHeight - hh - gg * gs.length - sg * (gs.length - 1);
   let best = null;
-  for (let c = 3; c <= 16; c++) {
+  for (let c = 3; c <= 20; c++) {
     const R = ns.reduce((a, n) => a + Math.ceil(n / c), 0);
     const w = (W - gap * (c - 1)) / c, h = (H - gap * R) / R, s = Math.min(w, h);
     if (!best || s > best.s) best = { s, c, h: Math.min(h, w * 1.35) };
@@ -169,6 +170,7 @@ const fit = () => {
   strip.style.setProperty('--th', Math.max(best.h, 30) + 'px');
 };
 new ResizeObserver(fit).observe(strip);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 fit();
 
 /* bosque: hojas que flotan + luciérnagas */
