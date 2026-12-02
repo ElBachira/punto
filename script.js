@@ -16,8 +16,8 @@
    - Resalte ............... pon *asteriscos* alrededor de lo que quieras resaltar
    ================================================= */
 const BOT = {
-  name: "Felipe Moreno Gonzaga",
-  url: "Calendario de Adviento I",
+  name: "Winsley Wyndham",
+  url: "https://elbachira.github.io/Winsley/",
   img: "stellan.png",
   data: [
     ["Nombre", "Winsley Wyndham"],
@@ -26,12 +26,12 @@ const BOT = {
     ["Altura", "1.87 m"],
     ["Última actualización", "02/12/2026"]
   ],
-  note: "https://elbachira.github.io/Winsley/",
+  note: "Más bots",
   quote: "¿Cómo puede el corazón albergar un sentimiento *tan profundo* y, al mismo tiempo, *tan prohibido*?",
-  desc: ["Hola"],
-  role: "User",
-  side: [["Hola", "Hola"]],
-  inspired: "Hola",
+  desc: [],
+  role: "",
+  side: [[]],
+  inspired: "",
   rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 3], ["🌶️", "Spicy", 4], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
   plats: [
     ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1jG1AeGkG21d85K3GVyW4mvuj0R_URvVW/view?usp=drivesdk"],
