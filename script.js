@@ -83,9 +83,16 @@ const up = '<i class="fas fa-angles-down" aria-hidden="true"></i>';
 if (BOT.note) $('#note').innerHTML = up + '<span>' + fmt(BOT.note) + '</span>' + up; else $('#note').remove();
 
 const isUpd = k => /actualiz/i.test(k);
-const ICO = [[/nombre/i, 'fa-signature'], [/edad/i, 'fa-cake-candles'], [/ocupaci|trabajo|oficio/i, 'fa-briefcase'],
-  [/altura|estatura/i, 'fa-ruler-vertical'], [/g[eé]nero|sexo/i, 'fa-venus-mars'], [/cumple|nacimiento/i, 'fa-gift'],
-  [/origen|pa[ií]s/i, 'fa-earth-americas'], [/preferencia|orientaci/i, 'fa-heart']];
+const ICO = [
+  [/nombre/i, 'fa-signature'],
+  [/edad/i, 'fa-cake-candles'],
+  [/ocupaci|trabajo|oficio/i, 'fa-briefcase'],
+  [/altura|estatura/i, 'fa-ruler-vertical'],
+  [/g[eé]nero|sexo/i, 'fa-venus-mars'],
+  [/cumple|nacimiento/i, 'fa-gift'],
+  [/origen|pa[ií]s/i, 'fa-earth-americas'],
+  [/preferencia|orientaci/i, 'fa-heart']
+];
 const info = (BOT.data || []).filter(([k]) => !isUpd(k));
 if (info.length) $('#dat').innerHTML = info.map(([k, v, c]) =>
   `<div class="d"><span class="di"><i class="fas ${esc(c || (ICO.find(([r]) => r.test(k)) || [0, 'fa-star'])[1])}" aria-hidden="true"></i></span><div><em>${esc(k)}</em><b>${fmt(v)}</b></div></div>`).join('');
@@ -101,8 +108,17 @@ $('#ver').innerHTML =
   [...(BOT.side || []), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
   (BOT.inspired ? `<p class="mark"><span>Bot inspirado en ${fmt(BOT.inspired)}.</span></p>` : '');
 
-const PAL = [['#d9cdf0', '#8a63c9'], ['#b4d0e2', '#4f86a8'], ['#f0a9c4', '#b0396f'], ['#f2a9bf', '#bf3f66'],
-             ['#c6d8ee', '#5d86b8'], ['#e8c1e3', '#a950a8'], ['#bda8e8', '#5b3fa0'], ['#e9e0b4', '#b59b52']];
+/* Paleta de barras: azul niebla, pizarra, púrpura medianoche, vino ciruela y lila plata */
+const PAL = [
+  ['#9CC0D6', '#456B82'],
+  ['#B3A4D4', '#4B2F6F'],
+  ['#B96B90', '#592444'],
+  ['#86A5BE', '#2E4156'],
+  ['#DED4EC', '#7E6A99'],
+  ['#C78FB0', '#693055'],
+  ['#A4C2D4', '#39556E'],
+  ['#C9BDD6', '#4B2F6F']
+];
 const RT = BOT.rating || [];
 if (RT.length) {
   $('#rating').innerHTML = RT.map(([i, n, v], k) => {
@@ -173,10 +189,10 @@ new ResizeObserver(fit).observe(strip);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 fit();
 
-/* pétalos que caen + destellos de rocío */
+/* cielo nocturno: gotas de rocío + destellos plateados + luciérnagas */
 const rnd = (a, b) => a + Math.random() * (b - a);
-$('#sky').innerHTML = Array.from({ length: 26 }, (_, k) => k < 11
-  ? `<i class="sp lf" style="left:${rnd(0, 96)}%;top:${rnd(-4, 94)}%;font-size:${rnd(11, 24)}px;--r:${rnd(-40, 40)}deg;animation-duration:${rnd(9, 17)}s;animation-delay:-${rnd(0, 12)}s"></i>`
+$('#sky').innerHTML = Array.from({ length: 28 }, (_, k) => k < 10
+  ? `<i class="sp dw fas ${k % 2 ? 'fa-droplet' : 'fa-star'}" style="left:${rnd(2, 96)}%;top:${rnd(0, 94)}%;font-size:${rnd(9, 17)}px;--r:${rnd(-25, 25)}deg;animation-duration:${rnd(9, 16)}s;animation-delay:-${rnd(0, 12)}s"></i>`
   : `<i class="sp ff" style="left:${rnd(2, 98)}%;top:${rnd(2, 98)}%;--s:${rnd(3, 7)}px;animation-duration:${rnd(2.6, 5.2)}s;animation-delay:-${rnd(0, 5)}s"></i>`).join('');
 
 const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
