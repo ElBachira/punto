@@ -4,31 +4,31 @@ const BOT = {
   url: "Calendario de Adviento I",
   img: "stellan.png",
   data: [
-    ["Nombre", "Felipe Alonso Moreno Gonzaga"],
-    ["Edad", "25 años"],
+    ["Nombre", "Winsley Wyndham"],
+    ["Edad", "28 años"],
     ["Ocupación", "Hacendado"],
-    ["Altura", "1.82 m"],
-    ["Última actualización", "18/11/2026"]
+    ["Altura", "1.87 m"],
+    ["Última actualización", "02/12/2026"]
   ],
-  note: "Calendario de Adviento",
+  note: "https://elbachira.github.io/Winsley/",
   quote: "¿Cómo puede el corazón albergar un sentimiento *tan profundo* y, al mismo tiempo, *tan prohibido*?",
-  desc: [],
-  role: "",
-  side: [],
-  inspired: "",
-  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 4], ["🚩", "Red Flags", 0], ["🌶️", "Spicy", 2], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
+  desc: [Hola],
+  role: "User",
+  side: [Hola],
+  inspired: "Hola",
+  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 3], ["🌶️", "Spicy", 4], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
   plats: [
     ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1jG1AeGkG21d85K3GVyW4mvuj0R_URvVW/view?usp=drivesdk"],
     ["Janitor", "fa-robot", "https://janitorai.com/characters/e3ece49e-056a-4b69-ab26-966043738ba1_character-felipe"],
     ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/ec8ec5ec-d03b-4fb3-9eb4-06ca9c1fc50b?_share_hash="],
     ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a18efc-d70b-710e-bd9c-fe20d5a28dd9"]
   ],
-  tags: ["América del siglo XIX", "Hacendado", "Amor Prohibido"],
+  tags: ["Matrimonio Arreglado", "Chantaje", "¿Tragedia?"],
   songs: [{
-    title: "Far From Any Road",
-    artist: "The Handsome Family",
+    title: "Flawless",
+    artist: "The Neighbourhood",
     src: "song.mp3",
-    cover: "",
+    cover: "https://www.image2url.com/r2/default/images/1796237032988-0f33da6b-24b0-4d86-ac4c-78dc114f90bd.jpeg",
     lyrics: [
       // Letra con tiempos → ["m:ss", "texto"]  (usa "" para dejar un espacio en blanco)
       // ["0:14", "Primera línea de tu letra"],
@@ -39,13 +39,13 @@ const BOT = {
 
 const BIENVENIDA = {
   saludo: "Bienvenidos",
-  intro: "Disfruté muchísimo hacer este calendario para ustedes. Ojalá disfruten todas estas tramas tan distintas, y todo lo que todavía está por venir.",
+  intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten todas esta trama, y todo lo que todavía está por venir.",
   foto: "",
   nombre: "Bachira",
   alias: "RoostBach",
   tags: ["procrastinador", "creador de bots", "He/Him/Él"],
   porque: "¿Por qué hago bots?",
-  mensaje: "Porque tengo mucha ensoñación excesiva y siempre me la paso imaginando historias. Me encanta convertirlas en bots para que los demás puedan disfrutarlas, aunque muchas sean proyectadas.",
+  mensaje: "Porque tengo mucha ensoñación excesiva y siempre me la paso imaginando historias. Me encanta convertirlas en bots para que los demás puedan disfrutarlas, aunque muchas terminen siendo proyectadas.",
   si: "leer, charla casual, natación, caminar, drama, batidos, The Neighbourhood",
   no: "mucha gente, anuncios, batería baja, comida caliente, ansiedad, TOC, prisas",
   cierre: "Gracias por quedarse, por leer y por darle vida a cada personaje."
