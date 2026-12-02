@@ -375,4 +375,20 @@ $('#wbody').innerHTML =
   `<div class="orn" aria-hidden="true">❄ ♡ ❄</div><h3 class="hello">${esc(BV.saludo)}</h3><p class="intro">${fmt(BV.intro)}</p>` +
   `<section class="pres"><div class="ptb"><span aria-hidden="true"><i class="fas fa-xmark"></i><i class="fas fa-rotate"></i><i class="fas fa-calendar-days"></i></span><b>${esc(BV.nombre)} ✧</b></div>` +
   `<figure class="pf"><span aria-hidden="true">♡</span>${BV.foto ? `<img src="${esc(BV.foto)}" alt="${esc(BV.nombre)}" onerror="this.remove()">` : ''}</figure>` +
-  `<h2 class="alias">${esc(BV.alias)}</h2><div class="ptags">${list(BV.tags).map(t => `<span>${esc(t)}</span>`).join(
+  `<h2 class="alias">${esc(BV.alias)}</h2><div class="ptags">${list(BV.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div></section>` +
+  `<section class="why"><h4><i class="fas fa-heart" aria-hidden="true"></i>${esc(BV.porque)}</h4><p>${fmt(BV.mensaje)}</p></section>` +
+  `<div class="sn"><section><h4>(ˊ▽ˋ)! sí</h4><p>${esc(BV.si)}</p></section><section class="no"><h4>(;ˊ∀ˋ) no</h4><p>${esc(BV.no)}</p></section></div>` +
+  `<p class="intro cierre">${fmt(BV.cierre)}</p><p class="sign">con mucho amor,<br><span>${esc(BV.nombre)}</span> ♡</p>`;
+
+document.querySelectorAll('.modal').forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) close(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') return close();
+  if (e.key !== 'Tab') return;
+  const m = document.querySelector('.modal.open');
+  if (!m) return;
+  const f = [...m.querySelectorAll('button,a[href]')];
+  if (!f.length) return;
+  const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); }
+  else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
+});
