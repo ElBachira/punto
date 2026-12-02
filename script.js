@@ -37,7 +37,7 @@ const BOT = {
     ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1GX7h70y3QLRE5nzxqUUmITlaArfJXghO/view?usp=drivesdk"],
     ["Janitor", "fa-robot", "https://janitorai.com/characters/4d76dcd0-c872-46d1-bd2b-894d417978d6_character-winsley"],
     ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/e91fb122-9b70-4f9e-95de-e7eaaa2135f6?_share_hash="],
-    ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a18efc-d70b-710e-bd9c-fe20d5a28dd9"]
+    ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a23924-8f9f-7a83-921e-24965b75b3e3"]
   ],
   tags: ["Matrimonio Arreglado", "Chantaje", "¿Tragedia?"],
   songs: [{
