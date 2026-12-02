@@ -34,7 +34,7 @@ const BOT = {
   inspired: "",
   rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 3], ["🌶️", "Spicy", 4], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
   plats: [
-    ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1jG1AeGkG21d85K3GVyW4mvuj0R_URvVW/view?usp=drivesdk"],
+    ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1th4Eib9oSEBetTNUvTlKNngeq2XJ98um/view?usp=drivesdk"],
     ["Janitor", "fa-robot", "https://janitorai.com/characters/e3ece49e-056a-4b69-ab26-966043738ba1_character-felipe"],
     ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/ec8ec5ec-d03b-4fb3-9eb4-06ca9c1fc50b?_share_hash="],
     ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a18efc-d70b-710e-bd9c-fe20d5a28dd9"]
