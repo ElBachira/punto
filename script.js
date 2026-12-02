@@ -30,7 +30,7 @@ const BOT = {
   quote: "¿Cómo puede el corazón albergar un sentimiento *tan profundo* y, al mismo tiempo, *tan prohibido*?",
   desc: [],
   role: "",
-  side: [[]],
+  side: [],
   inspired: "",
   rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 3], ["🌶️", "Spicy", 4], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
   plats: [
@@ -71,10 +71,10 @@ const AMIGOS = {
   titulo: "amigos creadores",
   texto: "Gente talentosa que admiro. ¡Pasa a ver sus bots!",
   lista: [
-    ["Dorethey", "Creadora de bots", "", ""],
-    ["Annetts",  "Creadora de bots", "", ""],
+    ["Dorethey", "Creadora de bots", "https://www.image2url.com/r2/default/images/1796241911809-a04afd94-e13f-492a-97c0-a98d2bae2431.webp", "https://janitorai.com/profiles/e244d1ee-b60b-49ec-ae5e-cbb1dff51cfb_profile-of-shyii-rethey"],
+    ["Annetts",  "Creadora de bots", "https://www.image2url.com/r2/default/images/1796242050729-56eba9d1-94d8-47ea-8c0e-21d8a36e2fb9.webp", "https://janitorai.com/es/profiles/6c841cda-cf30-4136-96eb-f8fd266d4a3d_profile-of-annettss"],
     ["Isa",      "Creadora de bots", "https://www.image2url.com/r2/default/images/1796241429503-cbf15063-39c2-495f-80e1-c05ed0ad7c88.webp", "https://janitorai.com/profiles/09f32e71-79ea-46db-b0ab-7eddcfe3b1c8_profile-of-isaliluv"],
-    ["Nero",     "Creador de bots",  "", ""]
+    ["Nero",     "Creador de bots",  "https://www.image2url.com/r2/default/images/1796241642270-32c51953-8c0b-483b-b541-b2530434626e.webp", "https://janitorai.com/profiles/f8062e86-29bc-432a-970c-91be32daaa4b_profile-of-nero-kbronero"]
   ],
   gracias: "Los quiero mucho ♡",
   mensaje: "Admiro su talento y el cariño que le ponen a cada personaje. Gracias por ser mis amigos, ¡son lo mejor! ^^"
@@ -82,12 +82,12 @@ const AMIGOS = {
 /* ============================================= */
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 const list = v => [].concat(v || []).filter(Boolean);
 /* a prueba de despistes: acepta "texto" o ["texto"]; y en pares, ["Etiqueta"] o ["Etiqueta","Texto"] */
 const arr = v => v == null || v === '' ? [] : Array.isArray(v) ? v : [v];
-const rows = v => list(v).map(x => Array.isArray(x) ? x : [x]);
+const rows = v => list(v).map(x => Array.isArray(x) ? x : [x]).filter(r => r.some(Boolean));
 
 document.title = (BOT.name || 'Calendario de Adviento') + ' · Bachira';
 $('#url').textContent = BOT.url || '';
