@@ -28,8 +28,8 @@ const BOT = {
     title: "Flawless",
     artist: "The Neighbourhood",
     src: "song.mp3",
-    cover: "",
-    lyrics:   { "time": 19, "line": "Ella planeó un año por adelantado" },
+    cover: "https://www.image2url.com/r2/default/images/1796237032988-0f33da6b-24b0-4d86-ac4c-78dc114f90bd.jpeg",
+    lyrics: { "time": 19, "line": "Ella planeó un año por adelantado" },
   { "time": 22, "line": "Él dijo: «vamos viendo sobre la marcha»" },
   { "time": 23, "line": "Ella no quería que él huyera" },
   { "time": 25, "line": "Él no quería que ella tuviera miedo" },
@@ -73,7 +73,7 @@ const BOT = {
   { "time": 216, "line": "Esperar al amor, no esperaré al amor" },
   { "time": 224, "line": "Esperar al amor, no esperaré al amor" },
   { "time": 232, "line": "Esperar al amor" }
-  }]
+]
 };
 
 const BIENVENIDA = {
