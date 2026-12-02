@@ -56,12 +56,12 @@ const BOT = {
 const BIENVENIDA = {
   saludo: "Bienvenidos",
   intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten todas esta trama, y todo lo que todavía está por venir.",
-  foto: "",
+  foto: "https://www.image2url.com/r2/default/images/1796241085204-0c97a9e2-2d85-43e9-acf9-c773e518c8fa.jpg",
   nombre: "Bachira",
   alias: "RoostBach",
   tags: ["procrastinador", "creador de bots", "He/Him/Él"],
   porque: "¿Por qué hago bots?",
-  mensaje: "Porque tengo mucha ensoñación excesiva y siempre me la paso imaginando historias. Me encanta convertirlas en bots para que los demás puedan disfrutarlas, aunque muchas terminen siendo proyectadas.",
+  mensaje: "Vivo con la cabeza un poquito en las nubes porque tengo ensoñación excesiva, así que mi mente nunca se queda quieta y siempre está tejiendo historias nuevas. Lo que más me gusta es tomar esos mundos que imagino y darles forma como bots para que otras personas también puedan entrar y disfrutarlos—aunque, siendo honestos, muchas de esas ideas terminan siendo un pequeño reflejo de lo que llevo dentro y se quedan proyectadas ahí.",
   si: "leer, charla casual, natación, caminar, drama, batidos, The Neighbourhood",
   no: "mucha gente, anuncios, batería baja, comida caliente, ansiedad, TOC, prisas",
   cierre: "Gracias por quedarse, por leer y por darle vida a cada personaje."
@@ -73,16 +73,16 @@ const AMIGOS = {
   lista: [
     ["Dorethey", "Creadora de bots", "", ""],
     ["Annetts",  "Creadora de bots", "", ""],
-    ["Isa",      "Creadora de bots", "", ""],
+    ["Isa",      "Creadora de bots", "https://www.image2url.com/r2/default/images/1796241429503-cbf15063-39c2-495f-80e1-c05ed0ad7c88.webp", "https://janitorai.com/profiles/09f32e71-79ea-46db-b0ab-7eddcfe3b1c8_profile-of-isaliluv"],
     ["Nero",     "Creador de bots",  "", ""]
   ],
   gracias: "Los quiero mucho ♡",
-  mensaje: "Admiro su talento y el cariño que le ponen a cada personaje. Gracias por ser mis amigos, ¡son lo mejor!"
+  mensaje: "Admiro su talento y el cariño que le ponen a cada personaje. Gracias por ser mis amigos, ¡son lo mejor! ^^"
 };
 /* ============================================= */
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": ''' }[c]));
 const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 const list = v => [].concat(v || []).filter(Boolean);
 /* a prueba de despistes: acepta "texto" o ["texto"]; y en pares, ["Etiqueta"] o ["Etiqueta","Texto"] */
