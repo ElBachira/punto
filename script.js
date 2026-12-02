@@ -46,9 +46,50 @@ const BOT = {
     src: "song.mp3",
     cover: "https://www.image2url.com/r2/default/images/1796237032988-0f33da6b-24b0-4d86-ac4c-78dc114f90bd.jpeg",
     lyrics: [
-      // Letra con tiempos → ["m:ss", "texto"]  (usa "" para dejar un espacio en blanco)
-      // ["0:14", "Primera línea de tu letra"],
-      // ["0:21", "Segunda línea de tu letra"],
+      { "time": 19, "line": "Ella planeó un año por adelantado" },
+      { "time": 22, "line": "Él dijo: «vamos viendo sobre la marcha»" },
+      { "time": 23, "line": "Ella no quería que él huyera" },
+      { "time": 25, "line": "Él no quería que ella tuviera miedo" },
+      { "time": 28, "line": "Nadie dijo que sería fácil, sabían que era duro" },
+      { "time": 32, "line": "Pero qué mala suerte" },
+      { "time": 35, "line": "Hoy me enamoré, no hay muchas palabras que puedas decir" },
+      { "time": 42, "line": "Que logren hacerme cambiar de opinión" },
+      { "time": 47, "line": "Ella es suficiente para mí, está enamorada de mí" },
+      { "time": 53, "line": "Eres una muñeca, eres perfecta" },
+      { "time": 60, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 65, "line": "Ya no puedo esperar al amor" },
+      { "time": 70, "line": "El único defecto es que eres perfecta" },
+      { "time": 77, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 81, "line": "Ya no puedo esperar al amor" },
+      { "time": 84, "line": "Así que ella guardó su corazón en una bolsa" },
+      { "time": 87, "line": "Él no se lo pediría de vuelta" },
+      { "time": 90, "line": "Él no quería que ella llorara" },
+      { "time": 92, "line": "Ella no quería estar triste" },
+      { "time": 93, "line": "Ella dijo: «más te vale no dejarme»" },
+      { "time": 96, "line": "Todo se va a ir a la mierda por días, semanas y meses, pero..." },
+      { "time": 101, "line": "Hoy me enamoré, no hay ni una palabra que puedas decir" },
+      { "time": 108, "line": "Que logre hacerme cambiar de opinión" },
+      { "time": 113, "line": "Ella es suficiente para mí, está enamorada de mí" },
+      { "time": 119, "line": "Eres una muñeca, eres perfecta" },
+      { "time": 126, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 131, "line": "Ya no puedo esperar al amor" },
+      { "time": 136, "line": "El único defecto es que eres perfecta" },
+      { "time": 143, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 148, "line": "Ya no puedo esperar al amor" },
+      { "time": 152, "line": "Cuando lo sumo todo, logro verlo" },
+      { "time": 156, "line": "El problema del amor es que me ciega" },
+      { "time": 160, "line": "Me sacude los pulmones, pero mi mente está" },
+      { "time": 164, "line": "Enredada entre tus pequeños defectos" },
+      { "time": 170, "line": "Tus defectos, tus defectos, tus defectos" },
+      { "time": 185, "line": "Eres una muñeca, eres perfecta" },
+      { "time": 192, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 197, "line": "Ya no puedo esperar al amor" },
+      { "time": 201, "line": "El único defecto es que eres perfecta" },
+      { "time": 209, "line": "Pero ya no puedo esperar a que el amor nos destruya" },
+      { "time": 213, "line": "Ya no puedo esperar al amor" },
+      { "time": 216, "line": "Esperar al amor, no esperaré al amor" },
+      { "time": 224, "line": "Esperar al amor, no esperaré al amor" },
+      { "time": 232, "line": "Esperar al amor" }
     ]
   }]
 };
@@ -330,24 +371,3 @@ $('#fl').innerHTML = rows(AMIGOS.lista).map(([n, r, f, u]) => {
 $('#fb').onclick = () => open('#m-fr');
 
 const BV = BIENVENIDA;
-$('#wbody').innerHTML =
-  `<div class="orn" aria-hidden="true">❄ ♡ ❄</div><h3 class="hello">${esc(BV.saludo)}</h3><p class="intro">${fmt(BV.intro)}</p>` +
-  `<section class="pres"><div class="ptb"><span aria-hidden="true"><i class="fas fa-xmark"></i><i class="fas fa-rotate"></i><i class="fas fa-calendar-days"></i></span><b>${esc(BV.nombre)} ✧</b></div>` +
-  `<figure class="pf"><span aria-hidden="true">♡</span>${BV.foto ? `<img src="${esc(BV.foto)}" alt="${esc(BV.nombre)}" onerror="this.remove()">` : ''}</figure>` +
-  `<h2 class="alias">${esc(BV.alias)}</h2><div class="ptags">${list(BV.tags).map(t => `<span>${esc(t)}</span>`).join('')}</div></section>` +
-  `<section class="why"><h4><i class="fas fa-heart" aria-hidden="true"></i>${esc(BV.porque)}</h4><p>${fmt(BV.mensaje)}</p></section>` +
-  `<div class="sn"><section><h4>(ˊ▽ˋ)! sí</h4><p>${esc(BV.si)}</p></section><section class="no"><h4>(;ˊ∀ˋ) no</h4><p>${esc(BV.no)}</p></section></div>` +
-  `<p class="intro cierre">${fmt(BV.cierre)}</p><p class="sign">con mucho amor,<br><span>${esc(BV.nombre)}</span> ♡</p>`;
-
-document.querySelectorAll('.modal').forEach(m => m.onclick = e => { if (e.target === m || e.target.closest('.x')) close(); });
-addEventListener('keydown', e => {
-  if (e.key === 'Escape') return close();
-  if (e.key !== 'Tab') return;
-  const m = document.querySelector('.modal.open');
-  if (!m) return;
-  const f = [...m.querySelectorAll('button,a[href]')];
-  if (!f.length) return;
-  const a = f[0], z = f[f.length - 1];
-  if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); }
-  else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); }
-});
