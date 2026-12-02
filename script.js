@@ -1,34 +1,50 @@
-/* ============ EDITA SOLO ESTA PARTE ============ */
+/* ============ EDITA SOLO ESTA PARTE ============
+
+   REGLAS PARA NO ROMPER NADA (JavaScript es estricto):
+   1) TODO texto va entre comillas rectas "así". Sin comillas, JavaScript cree que es
+      una variable y la página se queda vacía (ejemplo del error: desc: [Hola] ✗  →  desc: ["Hola"] ✓).
+   2) Si el texto lleva comillas dobles adentro, escríbelas así: \"  (o usa comillas simples '...').
+   3) Los teclados del celular a veces ponen comillas curvas “ ” : NO sirven, deben ser " ".
+   4) Entre un elemento y otro de una lista va coma (después del último no hace falta). Si falta entre
+      dos pares [..] [..] seguidos NO sale error, pero esos datos desaparecen de la página sin avisar.
+   5) Si te equivocas, ahora aparece un aviso abajo con la línea del error (script.js).
+
+   FORMATO DE CADA CAMPO:
+   - Textos sueltos ........ name, url, img, note, quote, inspired, role  →  "texto"
+   - Lista de párrafos ..... desc  →  ["Párrafo 1", "Párrafo 2"]   (o [] para dejarla vacía)
+   - Lista de pares ........ side  →  [["Etiqueta", "Texto"], ["Etiqueta", "Texto"]]   (o [])
+   - Resalte ............... pon *asteriscos* alrededor de lo que quieras resaltar
+   ================================================= */
 const BOT = {
   name: "Felipe Moreno Gonzaga",
   url: "Calendario de Adviento I",
   img: "stellan.png",
   data: [
-    ["Nombre", "Felipe Alonso Moreno Gonzaga"],
-    ["Edad", "25 años"],
+    ["Nombre", "Winsley Wyndham"],
+    ["Edad", "28 años"],
     ["Ocupación", "Hacendado"],
-    ["Altura", "1.82 m"],
-    ["Última actualización", "18/11/2026"]
+    ["Altura", "1.87 m"],
+    ["Última actualización", "02/12/2026"]
   ],
-  note: "Calendario de Adviento",
+  note: "https://elbachira.github.io/Winsley/",
   quote: "¿Cómo puede el corazón albergar un sentimiento *tan profundo* y, al mismo tiempo, *tan prohibido*?",
-  desc: [],
-  role: "",
-  side: [],
-  inspired: "",
-  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 4], ["🚩", "Red Flags", 0], ["🌶️", "Spicy", 2], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
+  desc: ["Hola"],
+  role: "User",
+  side: [["Hola", "Hola"]],
+  inspired: "Hola",
+  rating: [["🎭", "Drama", 5], ["🥀", "Angst", 5], ["🚩", "Red Flags", 3], ["🌶️", "Spicy", 4], ["✨", "Fantasía", 0], ["💌", "Amor", 5]],
   plats: [
     ["SillyTavern", "fa-beer-mug-empty", "https://drive.google.com/file/d/1jG1AeGkG21d85K3GVyW4mvuj0R_URvVW/view?usp=drivesdk"],
     ["Janitor", "fa-robot", "https://janitorai.com/characters/e3ece49e-056a-4b69-ab26-966043738ba1_character-felipe"],
     ["Caveduck", "fa-dungeon", "https://caveduck.io/es/share/characters/ec8ec5ec-d03b-4fb3-9eb4-06ca9c1fc50b?_share_hash="],
     ["Dokichat", "fa-comments", "https://www.dokichat.club/es/chat/01a18efc-d70b-710e-bd9c-fe20d5a28dd9"]
   ],
-  tags: ["América del siglo XIX", "Hacendado", "Amor Prohibido"],
+  tags: ["Matrimonio Arreglado", "Chantaje", "¿Tragedia?"],
   songs: [{
-    title: "Far From Any Road",
-    artist: "The Handsome Family",
+    title: "Flawless",
+    artist: "The Neighbourhood",
     src: "song.mp3",
-    cover: "",
+    cover: "https://www.image2url.com/r2/default/images/1796237032988-0f33da6b-24b0-4d86-ac4c-78dc114f90bd.jpeg",
     lyrics: [
       // Letra con tiempos → ["m:ss", "texto"]  (usa "" para dejar un espacio en blanco)
       // ["0:14", "Primera línea de tu letra"],
@@ -39,13 +55,13 @@ const BOT = {
 
 const BIENVENIDA = {
   saludo: "Bienvenidos",
-  intro: "Disfruté muchísimo hacer este calendario para ustedes. Ojalá disfruten todas estas tramas tan distintas, y todo lo que todavía está por venir.",
+  intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten todas esta trama, y todo lo que todavía está por venir.",
   foto: "",
   nombre: "Bachira",
   alias: "RoostBach",
   tags: ["procrastinador", "creador de bots", "He/Him/Él"],
   porque: "¿Por qué hago bots?",
-  mensaje: "Porque tengo mucha ensoñación excesiva y siempre me la paso imaginando historias. Me encanta convertirlas en bots para que los demás puedan disfrutarlas, aunque muchas sean proyectadas.",
+  mensaje: "Porque tengo mucha ensoñación excesiva y siempre me la paso imaginando historias. Me encanta convertirlas en bots para que los demás puedan disfrutarlas, aunque muchas terminen siendo proyectadas.",
   si: "leer, charla casual, natación, caminar, drama, batidos, The Neighbourhood",
   no: "mucha gente, anuncios, batería baja, comida caliente, ansiedad, TOC, prisas",
   cierre: "Gracias por quedarse, por leer y por darle vida a cada personaje."
@@ -69,15 +85,18 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 const list = v => [].concat(v || []).filter(Boolean);
+/* a prueba de despistes: acepta "texto" o ["texto"]; y en pares, ["Etiqueta"] o ["Etiqueta","Texto"] */
+const arr = v => v == null || v === '' ? [] : Array.isArray(v) ? v : [v];
+const rows = v => list(v).map(x => Array.isArray(x) ? x : [x]);
 
-document.title = BOT.name + ' · Bachira';
-$('#url').textContent = BOT.url;
-$('#name').textContent = BOT.name;
+document.title = (BOT.name || 'Calendario de Adviento') + ' · Bachira';
+$('#url').textContent = BOT.url || '';
+$('#name').textContent = BOT.name || '';
 
 const im = $('#img');
-im.alt = 'Retrato de ' + BOT.name;
-im.src = BOT.img;
+im.alt = 'Retrato de ' + (BOT.name || 'el personaje');
 im.onerror = () => im.style.opacity = 0;
+if (BOT.img) im.src = BOT.img; else im.style.opacity = 0;
 
 const up = '<i class="fas fa-angles-down" aria-hidden="true"></i>';
 if (BOT.note) $('#note').innerHTML = up + '<span>' + fmt(BOT.note) + '</span>' + up; else $('#note').remove();
@@ -93,7 +112,8 @@ const ICO = [
   [/origen|pa[ií]s/i, 'fa-earth-americas'],
   [/preferencia|orientaci/i, 'fa-heart']
 ];
-const info = (BOT.data || []).filter(([k]) => !isUpd(k));
+const DATA = rows(BOT.data);
+const info = DATA.filter(([k]) => !isUpd(k));
 if (info.length) $('#dat').innerHTML = info.map(([k, v, c]) =>
   `<div class="d"><span class="di"><i class="fas ${esc(c || (ICO.find(([r]) => r.test(k)) || [0, 'fa-star'])[1])}" aria-hidden="true"></i></span><div><em>${esc(k)}</em><b>${fmt(v)}</b></div></div>`).join('');
 else $('#dat').remove();
@@ -103,9 +123,9 @@ $('#desc').innerHTML =
   (BOT.quote ? `<p class="q">${fmt(BOT.quote)}</p>` : '') +
   paras.map(p => `<p>${fmt(p)}</p>`).join('');
 
-const upd = (BOT.data || []).find(([k]) => isUpd(k));
+const upd = DATA.find(([k]) => isUpd(k));
 $('#ver').innerHTML =
-  [...(BOT.side || []), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
+  [...rows(BOT.side), ...(upd ? [upd] : [])].map(([k, v]) => `<p><b>${fmt(k)}</b> <span>${fmt(v)}</span></p>`).join('') +
   (BOT.inspired ? `<p class="mark"><span>Bot inspirado en ${fmt(BOT.inspired)}.</span></p>` : '');
 
 /* Paleta de barras: azul niebla, pizarra, púrpura medianoche, vino ciruela y lila plata */
@@ -119,7 +139,7 @@ const PAL = [
   ['#A4C2D4', '#39556E'],
   ['#C9BDD6', '#4B2F6F']
 ];
-const RT = BOT.rating || [];
+const RT = rows(BOT.rating);
 if (RT.length) {
   $('#rating').innerHTML = RT.map(([i, n, v], k) => {
     const x = Number(v) || 0, s = Math.max(0, Math.min(5, Math.round((x > 5 ? x / 20 : x) * 2) / 2)), [c1, c2] = PAL[k % PAL.length];
@@ -133,10 +153,10 @@ if (RT.length) {
   }).join('');
 } else { $('#rating').remove(); $('.rt').remove(); }
 
-$('#plats').innerHTML = (BOT.plats || []).map(([n, i, u]) =>
+$('#plats').innerHTML = rows(BOT.plats).map(([n, i, u]) =>
   `<a class="pl" href="${esc(u)}" target="_blank" rel="noopener"><i class="fas ${esc(i)}"></i><span>${esc(n)}</span></a>`).join('');
-$('#tags').innerHTML = (BOT.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
-if (!(BOT.tags || []).length) $('#tags').remove();
+$('#tags').innerHTML = list(BOT.tags).map(t => `<span>${esc(t)}</span>`).join('');
+if (!list(BOT.tags).length) $('#tags').remove();
 
 const BL = (typeof BOTS_LIST !== 'undefined' && Array.isArray(BOTS_LIST)) ? BOTS_LIST : [];
 const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
@@ -195,11 +215,11 @@ $('#sky').innerHTML = Array.from({ length: 28 }, (_, k) => k < 10
   ? `<i class="sp dw fas ${k % 2 ? 'fa-droplet' : 'fa-star'}" style="left:${rnd(2, 96)}%;top:${rnd(0, 94)}%;font-size:${rnd(9, 17)}px;--r:${rnd(-25, 25)}deg;animation-duration:${rnd(9, 16)}s;animation-delay:-${rnd(0, 12)}s"></i>`
   : `<i class="sp ff" style="left:${rnd(2, 98)}%;top:${rnd(2, 98)}%;--s:${rnd(3, 7)}px;animation-duration:${rnd(2.6, 5.2)}s;animation-delay:-${rnd(0, 5)}s"></i>`).join('');
 
-const au = $('#au'), S = BOT.songs || [], cv = $('#dimg'), LB = $('#lall');
+const au = $('#au'), S = arr(BOT.songs).filter(s => s && typeof s === 'object'), cv = $('#dimg'), LB = $('#lall');
 let si = 0, li = -1;
 const fm = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
 const secs = t => typeof t === 'string' ? t.split(':').reduce((a, n) => a * 60 + (parseFloat(n) || 0), 0) : t;
-const ly = () => ((S[si] && S[si].lyrics) || []).map(l =>
+const ly = () => arr(S[si] && S[si].lyrics).map(l =>
   Array.isArray(l) ? { time: secs(l[0]), line: l[1] } :
   typeof l === 'string' ? { line: l } : { ...l, time: l.time == null ? null : secs(l.time) });
 
@@ -301,7 +321,7 @@ $('#wb').onclick = () => open('#m-wel');
 
 $('#ft').textContent = AMIGOS.titulo; $('#fs').textContent = AMIGOS.texto;
 $('#fh').textContent = AMIGOS.gracias; $('#fm').textContent = AMIGOS.mensaje;
-$('#fl').innerHTML = (AMIGOS.lista || []).map(([n, r, f, u]) => {
+$('#fl').innerHTML = rows(AMIGOS.lista).map(([n, r, f, u]) => {
   const t = u ? 'a' : 'div';
   return `<${t} class="fc"${u ? ` href="${esc(u)}" target="_blank" rel="noopener" aria-label="Visitar a ${esc(n)}"` : ''}>` +
     `<span class="av"><b aria-hidden="true">${esc(String(n).charAt(0).toUpperCase())}</b>${f ? `<img src="${esc(f)}" alt="" onerror="this.remove()">` : ''}</span>` +
