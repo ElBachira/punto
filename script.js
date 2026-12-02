@@ -96,7 +96,7 @@ const BOT = {
 
 const BIENVENIDA = {
   saludo: "Bienvenidos",
-  intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten todas esta trama, y todo lo que todavía está por venir.",
+  intro: "Disfruto muchísimo hacer bots para ustedes. Ojalá disfruten toda esta trama, y todo lo que todavía está por venir.",
   foto: "https://www.image2url.com/r2/default/images/1796241085204-0c97a9e2-2d85-43e9-acf9-c773e518c8fa.jpg",
   nombre: "Bachira",
   alias: "RoostBach",
