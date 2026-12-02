@@ -22,7 +22,7 @@ const BOT = {
   data: [
     ["Nombre", "Winsley Wyndham"],
     ["Edad", "28 años"],
-    ["Ocupación", "Hacendado"],
+    ["Ocupación", "Empresario"],
     ["Altura", "1.87 m"],
     ["Última actualización", "02/12/2026"]
   ],
