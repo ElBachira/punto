@@ -4,6 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#18202A">
+<!-- AVISO DE ERRORES · déjalo aquí, antes de los demás scripts.
+     Si algo de script.js está mal escrito (comillas, comas, corchetes…), aparece un aviso abajo con la línea del problema
+     en vez de dejar la página vacía sin explicación. Solo se ve cuando hay un error. -->
+<script>
+addEventListener('error', function (e) {
+  var f = String(e.filename || '');
+  var m = String(e.message || '').replace(/^Uncaught\s+/, '');
+  var propio = /(^|\/)(script|bots)\.js/.test(f);
+  var opaco = location.protocol === 'file:' && !f && /^Script error\.?$/.test(m);   /* al abrir el archivo directo, el navegador esconde los detalles */
+  if (!m || !(propio || opaco)) return;      /* ignora errores de extensiones u otros sitios */
+  if (document.getElementById('aviso-error')) return;
+  var v = /(.+?) is not defined/.exec(m) || /Can't find variable: (.+)/.exec(m);
+  var pista = v
+    ? 'Falta poner comillas: «' + v[1].replace(/^\w*Error: /, '') + '» es un texto y debe ir así: "' + v[1].replace(/^\w*Error: /, '') + '" (con comillas rectas).'
+    : opaco
+      ? 'Hay un error en uno de tus archivos .js, pero al abrirlo directo el navegador no dice cuál. Ábrelo desde tu sitio publicado para ver la línea exacta, o revisa comillas, comas y corchetes de lo último que cambiaste.'
+    : /SyntaxError/i.test(m)
+      ? 'Algo está mal escrito en esa línea o en la anterior: revisa comas, comillas " ", corchetes [ ] y llaves { }. Ojo: las comillas curvas “ ” no sirven.'
+      : 'Revisa lo que escribiste en esa línea.';
+  var d = document.createElement('div');
+  d.id = 'aviso-error';
+  d.setAttribute('role', 'alert');
+  d.style.cssText = 'position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));box-sizing:border-box;z-index:2147483647;background:#3a0f24;color:#fff;border:1.5px solid #ff9db9;border-radius:14px;padding:12px 42px 12px 14px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;box-shadow:0 8px 28px rgba(0,0,0,.55)';
+  var t = document.createElement('b'); t.textContent = '⚠ Hay un error en tu código';
+  var p = document.createElement('div'); p.style.margin = '4px 0 6px'; p.textContent = pista;
+  var c = document.createElement('code'); c.style.cssText = 'display:block;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:#ffc9d9;word-break:break-word';
+  c.textContent = opaco ? m : (f.split('/').pop().split('?')[0] || 'script.js') + (e.lineno ? ' · línea ' + e.lineno : '') + ' · ' + m;
+  var x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar aviso'); x.textContent = '✕';
+  x.style.cssText = 'position:absolute;top:6px;right:8px;width:30px;height:30px;border:0;background:none;color:#fff;font-size:17px;cursor:pointer';
+  x.onclick = function () { d.remove(); };
+  d.appendChild(t); d.appendChild(p); d.appendChild(c); d.appendChild(x);
+  (document.body || document.documentElement).appendChild(d);
+});
+</script>
 <title>Felipe Moreno Gonzaga · Bachira</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Parisienne&family=Patrick+Hand&family=Press+Start+2P&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -169,6 +203,6 @@
 
 <audio id="au" preload="none"></audio>
 <script src="https://elbachira.github.io/bots.js?v=1.0"></script>
-<script src="script.js?v=7"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>
