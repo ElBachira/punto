@@ -126,7 +126,6 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = s => esc(s).replace(/\*(.+?)\*/g, '<span class="hl">$1</span>');
 const list = v => [].concat(v || []).filter(Boolean);
-/* a prueba de despistes: acepta "texto" o ["texto"]; y en pares, ["Etiqueta"] o ["Etiqueta","Texto"] */
 const arr = v => v == null || v === '' ? [] : Array.isArray(v) ? v : [v];
 const rows = v => list(v).map(x => Array.isArray(x) ? x : [x]).filter(r => r.some(Boolean));
 
@@ -227,24 +226,21 @@ strip.innerHTML = GR.map(([t, k, f]) => {
       : `<a class="bt" href="${esc(b.url)}" title="${esc(b.nombre)}"><img src="${esc(b.imagen)}" alt="" decoding="async"><span>${esc(b.nombre)}</span></a>`).join('') + '</div></section>' : '';
 }).join('') || '<p class="empty">Los bots aparecerán aquí ♡</p>';
 
-/* elige columnas y alto de las tarjetas para que TODOS los bots quepan sin scroll */
+/* ajusta columnas y alto de las tarjetas para que siempre sean legibles */
 const fit = () => {
   const gs = [...strip.querySelectorAll('.grp')];
   if (!gs.length || !strip.clientWidth) return;
-  const gap = parseFloat(getComputedStyle(gs[0].lastElementChild).rowGap) || 3;
-  const gg = parseFloat(getComputedStyle(gs[0]).rowGap) || 3;
-  const sg = parseFloat(getComputedStyle(strip).rowGap) || 3;
-  const hh = gs.reduce((a, g) => a + g.firstElementChild.offsetHeight, 0);
-  const ns = gs.map(g => g.lastElementChild.children.length);
-  const W = strip.clientWidth, H = strip.clientHeight - hh - gg * gs.length - sg * (gs.length - 1);
-  let best = null;
-  for (let c = 3; c <= 20; c++) {
-    const R = ns.reduce((a, n) => a + Math.ceil(n / c), 0);
-    const w = (W - gap * (c - 1)) / c, h = (H - gap * R) / R, s = Math.min(w, h);
-    if (!best || s > best.s) best = { s, c, h: Math.min(h, w * 1.35) };
-  }
-  strip.style.setProperty('--c', best.c);
-  strip.style.setProperty('--th', Math.max(best.h, 30) + 'px');
+  const tiles = gs[0].lastElementChild;
+  const gap = parseFloat(getComputedStyle(tiles).columnGap) || 6;
+  const W = strip.clientWidth;
+  const target = W < 540 ? 64 : 84;
+  const minC = W < 540 ? 4 : 6;
+  const maxC = W < 540 ? 6 : 11;
+  const c = Math.max(minC, Math.min(maxC, Math.floor((W + gap) / (target + gap))));
+  const w = (W - gap * (c - 1)) / c;
+  const h = Math.max(Math.round(w * 1.18), 70);
+  strip.style.setProperty('--c', c);
+  strip.style.setProperty('--th', h + 'px');
 };
 new ResizeObserver(fit).observe(strip);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
